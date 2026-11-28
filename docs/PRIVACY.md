@@ -5,8 +5,8 @@
 - 2,500 members, 9,000 listings and ~1,500 reports are generated locally.
 - Emails use the reserved `.test` domain (`member000001@example.test`).
 - Phone numbers are fake.
-- No real Vinted data, member data or personal data is used.
-- This project is not affiliated with Vinted.
+- No real marketplace data, member data or personal data is used.
+- This project is not affiliated with any marketplace operator.
 
 Even though the data is fake, the project is designed as if the PII were real,
 because that is the part worth demonstrating.
@@ -60,7 +60,7 @@ principles:
 
 ## Production additions
 
-If this were a real Vinted dataset, I would add:
+If this were a real marketplace dataset, I would add:
 
 1. **Column-level security** on raw member attributes (Snowflake masking policies,
    BigQuery policy tags, or equivalent).

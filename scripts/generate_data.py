@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create a deterministic, synthetic Vinted-like trust & safety dataset.
+"""Create a deterministic, synthetic marketplace trust & safety dataset.
 
 The data is intentionally fake: member emails use the reserved .test domain and
 all identifiers are generated. It is shaped like a marketplace so the dbt models
@@ -27,7 +27,7 @@ N_MEMBERS = 2_500
 N_LISTINGS = 9_000
 
 ROOT = Path(__file__).resolve().parents[1]
-DB_PATH = ROOT / "data" / "vinted_trust.duckdb"
+DB_PATH = ROOT / "data" / "marketplace_trust.duckdb"
 
 rng = random.Random(SEED)
 

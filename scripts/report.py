@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Write a human-readable and machine-readable trust scorecard.
 
+Also refreshes the generated "Key findings" block in README.md so the public
+summary always matches the latest build.
+
 Outputs:
     reports/trust_scorecard.md
     reports/trust_scorecard.json
+    README.md (between the FINDINGS markers only)
 """
 
 from __future__ import annotations
@@ -17,8 +21,11 @@ import duckdb
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-DB_PATH = ROOT / "data" / "vinted_trust.duckdb"
+DB_PATH = ROOT / "data" / "marketplace_trust.duckdb"
 REPORTS_DIR = ROOT / "reports"
+README_PATH = ROOT / "README.md"
+FINDINGS_START = "<!-- FINDINGS:START -->"
+FINDINGS_END = "<!-- FINDINGS:END -->"
 
 METRICS = [
     ("Reports per 1,000 listings", "reports_per_1000_listings", "reports_per_1000_listings_prev_30d",
@@ -42,6 +49,59 @@ def fmt(value) -> str:
     if isinstance(value, (int, float)):
         return f"{value:,.2f}"
     return str(value)
+
+
+def change(current, previous, suffix: str = "") -> str:
+    if current is None or previous is None or pd.isna(current) or pd.isna(previous):
+        return "n/a"
+    return f"{current - previous:+.2f}{suffix}"
+
+
+def update_readme_findings(score, category: pd.DataFrame, reasons: pd.DataFrame) -> None:
+    """Replace the generated findings block without touching the rest of the README."""
+    if not README_PATH.exists():
+        return
+    text = README_PATH.read_text()
+    if FINDINGS_START not in text or FINDINGS_END not in text:
+        return
+
+    top_category = category.sort_values("removal_risk_rank").iloc[0]
+    top_reason = reasons.iloc[0]
+    as_of = score["as_of_date"]
+    as_of = as_of.date().isoformat() if hasattr(as_of, "date") else str(as_of)
+
+    bullets = [
+        f"- **Incoming work:** {fmt(score['reports_per_1000_listings'])} reports per "
+        f"1,000 new listings over the last 30 days "
+        f"({change(score['reports_per_1000_listings'], score['reports_per_1000_listings_prev_30d'])} "
+        "reports/1k vs the previous 30 days).",
+        f"- **Moderation response:** {fmt(score['action_rate_pct'])}% of reports ended "
+        f"in a meaningful action, with a median of "
+        f"{fmt(score['median_hours_to_action'])} hours from report to first action "
+        f"({change(score['action_rate_pct'], score['action_rate_pct_prev_30d'], ' pp')} "
+        "vs the previous window).",
+        f"- **Outcome:** {fmt(score['removal_rate_pct'])}% of listings created in the "
+        f"window were eventually removed "
+        f"({change(score['removal_rate_pct'], score['removal_rate_pct_prev_30d'], ' pp')} "
+        "vs the previous window). Removal rate is a cohort metric, not same-day "
+        "removals divided by same-day listings.",
+        f"- **Where risk concentrates:** `{top_category['category']}` has the highest "
+        f"90-day removal rate at {fmt(top_category['removal_rate_pct'])}%, and "
+        f"**{top_reason['reason']}** is the most common report reason "
+        f"({int(top_reason['reports']):,} reports).",
+        f"- **Backlog:** {int(score['reports_open']):,} reports from the last 30 days "
+        f"were still open at the data cut-off, and "
+        f"{fmt(score['high_risk_share_pct'])}% of new listings scored high risk (70+).",
+        "",
+        f"_Generated from the dbt marts at the latest build; data as of "
+        f"{as_of}. All figures are synthetic._",
+    ]
+
+    before, rest = text.split(FINDINGS_START, 1)
+    _, after = rest.split(FINDINGS_END, 1)
+    README_PATH.write_text(
+        before + FINDINGS_START + "\n" + "\n".join(bullets) + "\n" + FINDINGS_END + after
+    )
 
 
 def main() -> None:
@@ -146,7 +206,7 @@ def main() -> None:
     as_of = as_of.date().isoformat() if hasattr(as_of, "date") else str(as_of)
 
     lines = [
-        "# Vinted Trust Analytics — Scorecard",
+        "# Marketplace Trust & Safety — Scorecard",
         "",
         f"Generated: **{generated_at}** · Data as of: **{as_of}** · "
         f"Window: **{int(score['days_observed'])} days**",
@@ -205,7 +265,7 @@ def main() -> None:
     md_path.write_text("\n".join(lines))
 
     payload = {
-        "project": "vinted-trust-analytics",
+        "project": "marketplace-trust-analytics",
         "generated_at": generated_at,
         "as_of_date": as_of,
         "window_days": int(score["days_observed"]),
@@ -217,8 +277,10 @@ def main() -> None:
         "report_reasons": json.loads(reasons.to_json(orient="records")),
     }
     json_path.write_text(json.dumps(payload, indent=2) + "\n")
+    update_readme_findings(score, category, reasons)
 
     print(f"Wrote {md_path.relative_to(ROOT)} and {json_path.relative_to(ROOT)}")
+    print("Updated the generated findings block in README.md")
     print(
         f"30d: {fmt(score['reports_per_1000_listings'])} reports/1k · "
         f"{fmt(score['action_rate_pct'])}% actioned · "

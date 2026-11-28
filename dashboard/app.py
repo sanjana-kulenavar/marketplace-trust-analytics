@@ -14,10 +14,14 @@ import pandas as pd
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
-DB_PATH = Path(os.environ.get("VINTED_DUCKDB_PATH", ROOT / "data" / "vinted_trust.duckdb"))
+DB_PATH = Path(
+    os.environ.get(
+        "MARKETPLACE_TRUST_DUCKDB_PATH", ROOT / "data" / "marketplace_trust.duckdb"
+    )
+)
 
 st.set_page_config(
-    page_title="Vinted Trust Analytics",
+    page_title="Marketplace Trust Analytics",
     page_icon="🛍️",
     layout="wide",
 )
@@ -79,10 +83,10 @@ reasons = query(
 # Header
 # ---------------------------------------------------------------------------
 
-st.title("Vinted Trust Analytics")
+st.title("Marketplace Trust Analytics")
 st.caption(
     f"Synthetic marketplace data · listing trust & moderation · "
-    f"data as of {score['as_of_date']} · all figures are generated, not real Vinted data"
+    f"data as of {score['as_of_date']} · all figures are generated, not real marketplace data"
 )
 
 # ---------------------------------------------------------------------------
@@ -438,7 +442,7 @@ with explorer_tab:
     st.download_button(
         "Download filtered listings CSV",
         filtered.to_csv(index=False),
-        file_name="vinted_trust_listings.csv",
+        file_name="marketplace_trust_listings.csv",
         mime="text/csv",
     )
 
@@ -449,8 +453,8 @@ with explorer_tab:
 with st.sidebar:
     st.header("About this demo")
     st.write(
-        "A small dbt + DuckDB analytics project built around the "
-        "Vinted Analytics Engineer (Protect & Support) job description."
+        "A small dbt + DuckDB analytics project about listing trust, "
+        "moderation outcomes and operational trends on a synthetic marketplace."
     )
     st.markdown("**Stack**")
     st.write("dbt Core · DuckDB · SQL · Streamlit")

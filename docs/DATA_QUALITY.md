@@ -85,9 +85,9 @@ on demand and has no ingestion timestamp. In production I would:
 3. alert on `warn`/`error` and block downstream publication on `error`;
 4. add a data-contract check for schema changes at the source boundary.
 
-The JD mentions monitoring data quality **and freshness**; the project shows the
-quality half and documents the freshness design rather than pretending a local
-DuckDB file has meaningful ingestion SLAs.
+The project shows the quality half and documents the freshness design rather than
+pretending a local DuckDB file has meaningful ingestion SLAs. In a production
+pipeline, freshness and quality are both published signals, not just tests.
 
 ## CI
 

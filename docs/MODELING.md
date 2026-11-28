@@ -104,9 +104,10 @@ over the dimensions or a BI-layer join would remove the duplication.
 All identifiers are snake_case, all timestamps are explicit about time zone at the
 source boundary, and every model has a description in its YAML file.
 
-## Extending to Security and Frontend
+## Extending to adjacent domains
 
-The JD covers three domains. The same pattern applies:
+The same pattern applies when the trust dataset is joined by account-security or
+product-experiment data:
 
 - **Security:** add `stg_security_events` (login failures, device changes, payment
   attempts), an `int_member_security_signals` feature model, and either a
