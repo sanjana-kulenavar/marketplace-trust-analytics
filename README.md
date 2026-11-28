@@ -1,5 +1,7 @@
 # Vinted Trust Analytics
 
+[![CI](https://github.com/sanjana-kulenavar/vinted-trust-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/sanjana-kulenavar/vinted-trust-analytics/actions/workflows/ci.yml)
+
 A small, runnable analytics-engineering project for a marketplace **trust & safety** team:
 how do you turn listing reports and moderation actions into trustworthy, documented
 data models that a trust team — and an automated consumer — can act on?
