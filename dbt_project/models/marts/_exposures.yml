@@ -1,0 +1,31 @@
+version: 2
+
+exposures:
+  - name: trust_dashboard
+    type: dashboard
+    maturity: low
+    description: >
+      Streamlit dashboard for the trust team: 30-day KPIs, category risk,
+      daily trends and a listing-level explorer. Reads only published marts.
+    depends_on:
+      - ref('mart_trust_scorecard')
+      - ref('mart_category_risk')
+      - ref('fct_trust_daily')
+      - ref('fct_listing_trust')
+    owner:
+      name: Analytics Engineering
+      email: analytics@example.test
+
+  - name: trust_scorecard_report
+    type: analysis
+    maturity: low
+    description: >
+      Generated Markdown and JSON scorecard. The JSON is the machine-readable
+      counterpart to the human report and uses the same mart definitions.
+    depends_on:
+      - ref('mart_trust_scorecard')
+      - ref('mart_category_risk')
+      - ref('fct_trust_daily')
+    owner:
+      name: Analytics Engineering
+      email: analytics@example.test

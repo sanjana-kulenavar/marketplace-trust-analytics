@@ -1,0 +1,8 @@
+vinted_trust:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      # Relative to dbt_project/ when run through the Makefile.
+      path: "{{ env_var('VINTED_DUCKDB_PATH', '../data/vinted_trust.duckdb') }}"
+      threads: 4

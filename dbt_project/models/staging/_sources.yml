@@ -1,0 +1,50 @@
+version: 2
+
+sources:
+  - name: raw
+    description: >
+      Synthetic marketplace extracts landed by the data generator. This layer is
+      the equivalent of an ingestion landing zone: one table per source system,
+      no business logic, and PII is still present here.
+    schema: raw
+    tables:
+      - name: members
+        description: One row per marketplace member. Contains synthetic email and phone PII.
+        columns:
+          - name: member_id
+            description: Natural key for a member.
+            data_tests: [unique, not_null]
+          - name: signup_at
+            description: Timestamp the member created their account.
+      - name: listings
+        description: One row per item listed for sale.
+        columns:
+          - name: listing_id
+            description: Natural key for a listing.
+            data_tests: [unique, not_null]
+          - name: seller_id
+            description: Member who created the listing.
+      - name: orders
+        description: One row per completed checkout. A listing can sell at most once in this sample.
+        columns:
+          - name: order_id
+            description: Natural key for an order.
+            data_tests: [unique, not_null]
+          - name: listing_id
+            description: Listing that was purchased.
+      - name: trust_reports
+        description: One row per member, automated or partner report against a listing.
+        columns:
+          - name: report_id
+            description: Natural key for a trust report.
+            data_tests: [unique, not_null]
+          - name: listing_id
+            description: Listing the report is about.
+      - name: moderation_actions
+        description: One row per moderator decision against a listing.
+        columns:
+          - name: action_id
+            description: Natural key for a moderation action.
+            data_tests: [unique, not_null]
+          - name: listing_id
+            description: Listing the action applies to.

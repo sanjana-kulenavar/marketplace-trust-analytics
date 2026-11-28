@@ -1,0 +1,129 @@
+version: 2
+
+models:
+  - name: dim_members
+    description: >
+      Member dimension, one row per member. Adds seller-level trust history
+      (listings, reports, removals) and a transparent risk tier.
+    columns:
+      - name: member_id
+        data_tests: [unique, not_null]
+      - name: country
+        data_tests: [not_null]
+      - name: risk_tier
+        description: Seller risk tier derived from removals and report rate.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['low', 'medium', 'high']
+      - name: is_high_risk_seller
+        data_tests: [not_null]
+
+  - name: dim_listings
+    description: >
+      Listing dimension, one row per listing, with seller attributes denormalised
+      for easy filtering. Grain is listing_id.
+    columns:
+      - name: listing_id
+        data_tests: [unique, not_null]
+      - name: seller_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_members')
+                field: member_id
+      - name: category
+        data_tests: [not_null]
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['active', 'sold', 'removed', 'expired']
+      - name: price_eur
+        data_tests: [not_null]
+      - name: is_sold
+        data_tests: [not_null]
+      - name: is_removed
+        data_tests: [not_null]
+
+  - name: fct_listing_trust
+    description: >
+      Trust fact at one row per listing. Contains report counts by reason,
+      moderation outcomes, SLA hours, and the transparent listing risk score.
+    columns:
+      - name: listing_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_listings')
+                field: listing_id
+      - name: seller_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_members')
+                field: member_id
+      - name: report_count
+        data_tests: [not_null]
+      - name: is_actioned
+        data_tests: [not_null]
+      - name: is_removed
+        data_tests: [not_null]
+      - name: risk_score
+        description: 0-100 transparent heuristic, not a production fraud model.
+        data_tests: [not_null]
+      - name: risk_band
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['none', 'low', 'medium', 'high']
+      - name: needs_review
+        data_tests: [not_null]
+
+  - name: fct_trust_daily
+    description: >
+      Daily operational trust fact, one row per calendar date. Combines listing
+      creation, report arrival, moderation workload and 28-day rolling rates.
+    columns:
+      - name: metric_date
+        data_tests: [unique, not_null]
+      - name: listings_created
+        data_tests: [not_null]
+      - name: reports_filed
+        data_tests: [not_null]
+      - name: removal_rate_pct
+        description: Cohort removal rate for listings created that day (0-100).
+      - name: action_rate_pct
+        description: Share of reports filed that day which ended actioned (0-100).
+
+  - name: mart_category_risk
+    description: >
+      Category-level trust risk over the last 90 days in the data. Grain is
+      category. Intended as a dashboard/reporting mart for prioritisation.
+    columns:
+      - name: category
+        data_tests: [unique, not_null]
+      - name: as_of_date
+        data_tests: [not_null]
+      - name: removal_rate_pct
+        data_tests: [not_null]
+      - name: removal_risk_rank
+        data_tests: [not_null]
+
+  - name: mart_trust_scorecard
+    description: >
+      One-row, agent-friendly scorecard for the last 30 days, with the previous
+      30 days included for comparison. Grain is as_of_date.
+    columns:
+      - name: as_of_date
+        data_tests: [unique, not_null]
+      - name: reports_per_1000_listings
+        data_tests: [not_null]
+      - name: action_rate_pct
+        data_tests: [not_null]
+      - name: removal_rate_pct
+        data_tests: [not_null]

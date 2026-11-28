@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: int_listing_trust_signals
+    description: >
+      One row per listing, joining listing attributes to aggregated trust reports
+      and moderation actions. This is the reusable "trust feature" layer: it keeps
+      report counts, outcomes, SLA hours and a transparent risk score in one place
+      so both facts and dimensions can reuse the same definitions.
+    columns:
+      - name: listing_id
+        data_tests: [unique, not_null]
+      - name: report_count
+        data_tests: [not_null]
+      - name: moderation_action_count
+        data_tests: [not_null]
+      - name: is_actioned
+        data_tests: [not_null]
+      - name: hours_to_first_action
+        description: Hours from the first report to the first meaningful moderation action. Null when either timestamp is missing.
+      - name: risk_score
+        description: Transparent 0-100 score built from report reasons and removal outcome. Not a production fraud model.
+        data_tests: [not_null]
+      - name: risk_band
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['none', 'low', 'medium', 'high']

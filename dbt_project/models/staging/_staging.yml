@@ -1,0 +1,144 @@
+version: 2
+
+models:
+  - name: stg_members
+    description: Clean member attributes. Raw PII is dropped here.
+    columns:
+      - name: member_id
+        description: Natural key for a member.
+        data_tests: [unique, not_null]
+      - name: signup_at
+        data_tests: [not_null]
+      - name: account_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['active', 'restricted', 'suspended', 'closed']
+      - name: account_age_days
+        data_tests: [not_null]
+
+  - name: stg_listings
+    description: Clean listing attributes with a derived price band.
+    columns:
+      - name: listing_id
+        data_tests: [unique, not_null]
+      - name: seller_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_members')
+                field: member_id
+      - name: created_at
+        data_tests: [not_null]
+      - name: category
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - women_clothing
+                  - men_clothing
+                  - kids
+                  - shoes
+                  - bags_accessories
+                  - electronics
+                  - home
+                  - beauty
+                  - sports
+                  - toys
+      - name: condition
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['new_with_tags', 'new_without_tags', 'very_good', 'good', 'satisfactory']
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['active', 'sold', 'removed', 'expired']
+      - name: price_band
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['under_10', '10_to_24', '25_to_49', '50_to_99', '100_to_249', '250_plus']
+
+  - name: stg_orders
+    description: Clean checkout facts with a recalculated order total for reconciliation.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: listing_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_listings')
+                field: listing_id
+      - name: buyer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_members')
+                field: member_id
+      - name: payment_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['paid', 'refunded', 'pending', 'failed']
+      - name: delivery_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['delivered', 'in_transit', 'lost', 'returned']
+
+  - name: stg_trust_reports
+    description: Clean trust reports with one boolean per report status.
+    columns:
+      - name: report_id
+        data_tests: [unique, not_null]
+      - name: listing_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_listings')
+                field: listing_id
+      - name: reporter_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_members')
+                field: member_id
+      - name: reason
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['counterfeit', 'scam', 'prohibited_item', 'offensive_content', 'spam', 'wrong_category', 'other']
+      - name: report_source
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['member', 'automated', 'partner']
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['open', 'actioned', 'dismissed']
+
+  - name: stg_moderation_actions
+    description: Clean moderation decisions, with a boolean for meaningful actions.
+    columns:
+      - name: action_id
+        data_tests: [unique, not_null]
+      - name: listing_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_listings')
+                field: listing_id
+      - name: action_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['no_action', 'warn_seller', 'remove_listing', 'suspend_seller', 'escalate']
