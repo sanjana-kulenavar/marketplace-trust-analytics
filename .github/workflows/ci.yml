@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  dbt-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Compile Python entry points
+        run: python -m py_compile scripts/generate_data.py scripts/report.py dashboard/app.py
+
+      - name: Generate synthetic data
+        run: python scripts/generate_data.py
+
+      - name: dbt build (models + 97 tests)
+        run: cd dbt_project && dbt build --profiles-dir .
+
+      - name: Write scorecard
+        run: python scripts/report.py
+
+      - name: Upload scorecard
+        uses: actions/upload-artifact@v4
+        with:
+          name: trust-scorecard
+          path: reports/
