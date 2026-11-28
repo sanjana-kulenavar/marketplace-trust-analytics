@@ -64,7 +64,8 @@ make build       # dbt build: models + 97 data tests
 make test        # dbt test only
 make report      # write reports/trust_scorecard.{md,json}
 make docs        # generate the dbt docs catalog
-make docs-serve  # serve the dbt docs + lineage UI at http://localhost:8082
+make docs-serve  # serve the dbt docs + lineage UI (default http://localhost:8082)
+make docs-serve DOCS_PORT=8083  # use another port if 8082 is busy
 make clean       # remove local warehouse and dbt artefacts
 ```
 

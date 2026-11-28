@@ -1,6 +1,7 @@
 PYTHON ?= .venv/bin/python
 DBT ?= .venv/bin/dbt
 DB_PATH ?= data/vinted_trust.duckdb
+DOCS_PORT ?= 8082
 
 .PHONY: setup data build test report dashboard docs docs-serve all clean
 
@@ -27,7 +28,7 @@ docs:
 	cd dbt_project && VINTED_DUCKDB_PATH=../$(DB_PATH) ../$(DBT) docs generate --profiles-dir .
 
 docs-serve: docs
-	cd dbt_project && VINTED_DUCKDB_PATH=../$(DB_PATH) ../$(DBT) docs serve --profiles-dir . --port 8082
+	cd dbt_project && VINTED_DUCKDB_PATH=../$(DB_PATH) ../$(DBT) docs serve --profiles-dir . --port $(DOCS_PORT)
 
 all: build report
 
