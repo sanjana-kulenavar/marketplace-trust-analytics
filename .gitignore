@@ -14,7 +14,5 @@ dbt_project/logs/
 dbt_project/dbt_packages/
 dbt_project/.user.yml
 
-# Generated report outputs (run `make report` to recreate)
-reports/*.md
-reports/*.json
-!reports/.gitkeep
+# Generated reports are committed on purpose: they are the published scorecard.
+# The local DuckDB warehouse and dbt artefacts stay ignored.

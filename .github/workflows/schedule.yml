@@ -1,0 +1,79 @@
+name: scheduled report
+
+on:
+  schedule:
+    # 02:30 UTC every day. Change the cron expression to suit your timezone.
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scheduled-report
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Compile Python entry points
+        run: python -m py_compile scripts/generate_data.py scripts/report.py dashboard/app.py
+
+      - name: Generate synthetic marketplace data
+        run: python scripts/generate_data.py
+
+      - name: Build and test dbt models
+        run: cd dbt_project && dbt build --profiles-dir .
+
+      - name: Write scorecard and refresh README findings
+        run: python scripts/report.py
+
+      - name: Summarise the run
+        run: |
+          {
+            echo "### Marketplace trust report refreshed"
+            echo ""
+            echo "Generated at: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo ""
+            head -n 3 reports/trust_scorecard.md
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload scorecard artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: trust-scorecard
+          path: reports/
+          retention-days: 30
+
+      - name: Commit and push the refreshed report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md reports/trust_scorecard.md reports/trust_scorecard.json
+
+          if git diff --cached --quiet; then
+            echo "No report changes to publish."
+            exit 0
+          fi
+
+          git commit -m "chore: refresh trust report ($(date -u +%Y-%m-%d))"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

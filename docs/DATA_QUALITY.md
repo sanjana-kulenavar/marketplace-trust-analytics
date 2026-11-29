@@ -103,6 +103,12 @@ python scripts/report.py
 The generated scorecard is uploaded as an artifact. A failing test fails the
 workflow.
 
+`.github/workflows/schedule.yml` runs the same sequence every day at 02:30 UTC
+and on manual dispatch. After a successful build it uploads the scorecard and,
+if the report or README changed, commits both back to the branch. The auto-commit
+is guarded by `git diff --cached --quiet`, so a no-op run does not create an empty
+commit. The local equivalents are `make run` and `make publish`.
+
 ## Known gaps
 
 - No snapshot/SCD tests, because `dim_members` is Type 1.

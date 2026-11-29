@@ -1,0 +1,269 @@
+{
+  "project": "marketplace-trust-analytics",
+  "generated_at": "2026-11-29T21:08:43+00:00",
+  "as_of_date": "2026-11-28",
+  "window_days": 30,
+  "scorecard": {
+    "as_of_date": "2026-11-28T00:00:00.000",
+    "generated_at": "2026-11-29T21:08:41.007Z",
+    "days_observed": 30,
+    "listings_created": 1527.0,
+    "reports_filed": 428.0,
+    "reports_per_1000_listings": 280.29,
+    "action_rate_pct": 67.99,
+    "listings_removed_cohort": 42.0,
+    "removal_rate_pct": 2.75,
+    "listings_removed_by_action": 83.0,
+    "counterfeit_reports": 96.0,
+    "counterfeit_share_pct": 22.43,
+    "scam_reports": 66.0,
+    "reports_open": 106.0,
+    "high_risk_listings": 21.0,
+    "high_risk_share_pct": 1.38,
+    "median_hours_to_action": 37.43,
+    "p90_hours_to_action": 209.94,
+    "top_removal_risk_category": "bags_accessories",
+    "listings_created_prev_30d": 1075.0,
+    "reports_filed_prev_30d": 182.0,
+    "reports_per_1000_listings_prev_30d": 169.3,
+    "action_rate_pct_prev_30d": 63.19,
+    "removal_rate_pct_prev_30d": 2.33,
+    "counterfeit_share_pct_prev_30d": 18.13,
+    "high_risk_share_pct_prev_30d": 1.4,
+    "median_hours_to_action_prev_30d": 100.15
+  },
+  "category_risk": [
+    {
+      "category": "bags_accessories",
+      "as_of_date": "2026-11-28T00:00:00.000",
+      "listings": 421,
+      "listings_reported": 107,
+      "listings_removed": 34,
+      "reports_filed": 162.0,
+      "counterfeit_reports": 40.0,
+      "scam_reports": 22.0,
+      "high_risk_listings": 18,
+      "reported_rate_pct": 25.42,
+      "removal_rate_pct": 8.08,
+      "reports_per_1000_listings": 384.8,
+      "counterfeit_share_pct": 24.69,
+      "median_hours_to_action": 102.55,
+      "high_risk_share_pct": 4.28,
+      "removal_risk_rank": 1
+    },
+    {
+      "category": "electronics",
+      "as_of_date": "2026-11-28T00:00:00.000",
+      "listings": 296,
+      "listings_reported": 51,
+      "listings_removed": 17,
+      "reports_filed": 80.0,
+      "counterfeit_reports": 13.0,
+      "scam_reports": 29.0,
+      "high_risk_listings": 11,
+      "reported_rate_pct": 17.23,
+      "removal_rate_pct": 5.74,
+      "reports_per_1000_listings": 270.27,
+      "counterfeit_share_pct": 16.25,
+      "median_hours_to_action": 95.63,
+      "high_risk_share_pct": 3.72,
+      "removal_risk_rank": 2
+    },
+    {
+      "category": "shoes",
+      "as_of_date": "2026-11-28T00:00:00.000",
+      "listings": 511,
+      "listings_reported": 77,
+      "listings_removed": 16,
+      "reports_filed": 100.0,
+      "counterfeit_reports": 24.0,
+      "scam_reports": 11.0,
+      "high_risk_listings": 7,
+      "reported_rate_pct": 15.07,
+      "removal_rate_pct": 3.13,
+      "reports_per_1000_listings": 195.69,
+      "counterfeit_share_pct": 24.0,
+      "median_hours_to_action": 70.15,
+      "high_risk_share_pct": 1.37,
+      "removal_risk_rank": 3
+    },
+    {
+      "category": "beauty",
+      "as_of_date": "2026-11-28T00:00:00.000",
+      "listings": 159,
+      "listings_reported": 17,
+      "listings_removed": 4,
+      "reports_filed": 27.0,
+      "counterfeit_reports": 7.0,
+      "scam_reports": 6.0,
+      "high_risk_listings": 5,
+      "reported_rate_pct": 10.69,
+      "removal_rate_pct": 2.52,
+      "reports_per_1000_listings": 169.81,
+      "counterfeit_share_pct": 25.93,
+      "median_hours_to_action": 107.88,
+      "high_risk_share_pct": 3.14,
+      "removal_risk_rank": 4
+    },
+    {
+      "category": "women_clothing",
+      "as_of_date": "2026-11-28T00:00:00.000",
+      "listings": 769,
+      "listings_reported": 61,
+      "listings_removed": 15,
+      "reports_filed": 81.0,
+      "counterfeit_reports": 18.0,
+      "scam_reports": 8.0,
+      "high_risk_listings": 6,
+      "reported_rate_pct": 7.93,
+      "removal_rate_pct": 1.95,
+      "reports_per_1000_listings": 105.33,
+      "counterfeit_share_pct": 22.22,
+      "median_hours_to_action": 82.25,
+      "high_risk_share_pct": 0.78,
+      "removal_risk_rank": 5
+    },
+    {
+      "category": "kids",
+      "as_of_date": "2026-11-28T00:00:00.000",
+      "listings": 332,
+      "listings_reported": 18,
+      "listings_removed": 5,
+      "reports_filed": 27.0,
+      "counterfeit_reports": 1.0,
+      "scam_reports": 3.0,
+      "high_risk_listings": 0,
+      "reported_rate_pct": 5.42,
+      "removal_rate_pct": 1.51,
+      "reports_per_1000_listings": 81.33,
+      "counterfeit_share_pct": 3.7,
+      "median_hours_to_action": 101.13,
+      "high_risk_share_pct": 0.0,
+      "removal_risk_rank": 6
+    },
+    {
+      "category": "men_clothing",
+      "as_of_date": "2026-11-28T00:00:00.000",
+      "listings": 543,
+      "listings_reported": 28,
+      "listings_removed": 8,
+      "reports_filed": 43.0,
+      "counterfeit_reports": 9.0,
+      "scam_reports": 4.0,
+      "high_risk_listings": 1,
+      "reported_rate_pct": 5.16,
+      "removal_rate_pct": 1.47,
+      "reports_per_1000_listings": 79.19,
+      "counterfeit_share_pct": 20.93,
+      "median_hours_to_action": 120.02,
+      "high_risk_share_pct": 0.18,
+      "removal_risk_rank": 7
+    },
+    {
+      "category": "toys",
+      "as_of_date": "2026-11-28T00:00:00.000",
+      "listings": 109,
+      "listings_reported": 3,
+      "listings_removed": 1,
+      "reports_filed": 5.0,
+      "counterfeit_reports": 1.0,
+      "scam_reports": 0.0,
+      "high_risk_listings": 1,
+      "reported_rate_pct": 2.75,
+      "removal_rate_pct": 0.92,
+      "reports_per_1000_listings": 45.87,
+      "counterfeit_share_pct": 20.0,
+      "median_hours_to_action": 169.28,
+      "high_risk_share_pct": 0.92,
+      "removal_risk_rank": 8
+    },
+    {
+      "category": "home",
+      "as_of_date": "2026-11-28T00:00:00.000",
+      "listings": 236,
+      "listings_reported": 16,
+      "listings_removed": 2,
+      "reports_filed": 23.0,
+      "counterfeit_reports": 3.0,
+      "scam_reports": 4.0,
+      "high_risk_listings": 1,
+      "reported_rate_pct": 6.78,
+      "removal_rate_pct": 0.85,
+      "reports_per_1000_listings": 97.46,
+      "counterfeit_share_pct": 13.04,
+      "median_hours_to_action": 24.53,
+      "high_risk_share_pct": 0.42,
+      "removal_risk_rank": 9
+    },
+    {
+      "category": "sports",
+      "as_of_date": "2026-11-28T00:00:00.000",
+      "listings": 134,
+      "listings_reported": 9,
+      "listings_removed": 1,
+      "reports_filed": 10.0,
+      "counterfeit_reports": 0.0,
+      "scam_reports": 3.0,
+      "high_risk_listings": 0,
+      "reported_rate_pct": 6.72,
+      "removal_rate_pct": 0.75,
+      "reports_per_1000_listings": 74.63,
+      "counterfeit_share_pct": 0.0,
+      "median_hours_to_action": 59.28,
+      "high_risk_share_pct": 0.0,
+      "removal_risk_rank": 10
+    }
+  ],
+  "risk_bands": [
+    {
+      "risk_band": "high",
+      "listings": 139,
+      "share_pct": 1.54
+    },
+    {
+      "risk_band": "medium",
+      "listings": 408,
+      "share_pct": 4.53
+    },
+    {
+      "risk_band": "low",
+      "listings": 490,
+      "share_pct": 5.44
+    },
+    {
+      "risk_band": "none",
+      "listings": 7963,
+      "share_pct": 88.48
+    }
+  ],
+  "report_reasons": [
+    {
+      "reason": "counterfeit",
+      "reports": 306.0
+    },
+    {
+      "reason": "scam",
+      "reports": 266.0
+    },
+    {
+      "reason": "wrong category",
+      "reports": 235.0
+    },
+    {
+      "reason": "other",
+      "reports": 211.0
+    },
+    {
+      "reason": "spam",
+      "reports": 203.0
+    },
+    {
+      "reason": "prohibited item",
+      "reports": 173.0
+    },
+    {
+      "reason": "offensive content",
+      "reports": 103.0
+    }
+  ]
+}

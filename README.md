@@ -1,6 +1,7 @@
 # marketplace-trust-analytics
 
 [![CI](https://github.com/sanjana-kulenavar/marketplace-trust-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/sanjana-kulenavar/marketplace-trust-analytics/actions/workflows/ci.yml)
+[![scheduled report](https://github.com/sanjana-kulenavar/marketplace-trust-analytics/actions/workflows/schedule.yml/badge.svg)](https://github.com/sanjana-kulenavar/marketplace-trust-analytics/actions/workflows/schedule.yml)
 
 **A small, working trust & safety analytics model for online marketplaces, built with synthetic data and free tools.**
 
@@ -72,7 +73,7 @@ Think of it as an assembly line. Each station does one job and hands its output 
 | 7 | **Report** | Writes the generated Markdown and JSON scorecard, and updates the *Key findings* block above. | `scripts/report.py` |
 | 8 | **Dashboard** | A small Streamlit app with four tabs: overview, category risk, daily trend and listing explorer. It reads only published marts. | `dashboard/app.py` |
 
-The whole line is driven by `make all`. dbt documents the models and lineage; `make docs-serve` opens the docs UI.
+The whole line is driven by `make run` (or `make publish` to also commit and push the refreshed report). dbt documents the models and lineage; `make docs-serve` opens the docs UI.
 
 ### How the data looks inside
 
@@ -135,7 +136,8 @@ You need Python 3.12 and [uv](https://docs.astral.sh/uv/). No cloud account, cre
 
 ```bash
 make setup      # create .venv and install dbt-duckdb, pandas, streamlit
-make all        # generate data, run dbt build + 97 tests, write report
+make run        # generate data, run dbt build + 97 tests, write the report
+make publish    # same, then commit and push the refreshed report
 make dashboard  # open the Streamlit dashboard
 make docs-serve # open the dbt docs + lineage UI
 ```
@@ -146,7 +148,7 @@ Single stations can be run on their own:
 make data        # regenerate the synthetic marketplace
 make build       # dbt build: models + tests
 make test        # dbt test only
-make report      # write reports/trust_scorecard.{md,json}
+make report      # write reports/trust_scorecard.{md,json} and refresh README
 make docs        # generate the dbt docs catalog
 make clean       # remove the local warehouse and dbt artefacts
 ```
@@ -162,6 +164,36 @@ cd dbt_project && dbt build --profiles-dir .
 cd .. && python scripts/report.py
 streamlit run dashboard/app.py
 ```
+
+---
+
+## Automation
+
+There are two ways to run the pipeline without doing each step by hand.
+
+**On demand.** One command runs the pipeline; a second command also publishes the
+result:
+
+```bash
+make run       # generate → dbt build + tests → report
+make publish   # the above, then commit README + report and push
+```
+
+`make publish` is safe to run repeatedly. It only creates a commit when the
+generated report or README actually changed.
+
+**On a schedule.** `.github/workflows/schedule.yml` runs every day at 02:30 UTC
+(and can be started manually from the Actions tab). It:
+
+1. generates the synthetic marketplace;
+2. runs `dbt build`, including all 97 data tests;
+3. writes `reports/trust_scorecard.md` and `.json` and refreshes the README
+   findings;
+4. uploads the report as a workflow artifact;
+5. commits and pushes the refreshed report when it changed.
+
+The generated Markdown/JSON scorecard is therefore versioned in Git. The DuckDB
+warehouse and dbt artefacts are not; they are rebuilt on every run.
 
 ---
 
@@ -184,11 +216,12 @@ docs/
   METRICS.md            metric definitions and caveats
   DATA_QUALITY.md       test strategy, freshness and failure semantics
   PRIVACY.md            PII boundary and GDPR-oriented design
-reports/                generated scorecard (gitignored)
+reports/                generated scorecard (committed after each run)
 data/                   local DuckDB warehouse (gitignored)
 ```
 
-Raw data and the database are rebuilt on every run and are not kept in the repository.
+The raw data and database are rebuilt on every run and are not kept in the
+repository. The published scorecard is committed so its history is reviewable.
 
 ---
 

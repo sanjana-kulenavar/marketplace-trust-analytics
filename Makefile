@@ -3,7 +3,7 @@ DBT ?= .venv/bin/dbt
 DB_PATH ?= data/marketplace_trust.duckdb
 DOCS_PORT ?= 8082
 
-.PHONY: setup data build test report dashboard docs docs-serve all clean
+.PHONY: setup data build test report dashboard docs docs-serve all run publish commit-report clean
 
 setup:
 	uv venv --python 3.12 .venv
@@ -32,5 +32,20 @@ docs-serve: docs
 
 all: build report
 
+run: all
+	@echo "Pipeline complete. Generated report: reports/trust_scorecard.md"
+
+publish: all
+	git add README.md reports/trust_scorecard.md reports/trust_scorecard.json
+	@if git diff --cached --quiet; then \
+		echo "No report changes to publish."; \
+	else \
+		git commit -m "chore: refresh trust report ($$(date +%Y-%m-%d))"; \
+		git push; \
+		echo "Published the refreshed report."; \
+	fi
+
+commit-report: publish
+
 clean:
-	rm -rf $(DB_PATH) $(DB_PATH).wal dbt_project/target dbt_project/logs reports/*.md reports/*.json
+	rm -rf $(DB_PATH) $(DB_PATH).wal dbt_project/target dbt_project/logs
