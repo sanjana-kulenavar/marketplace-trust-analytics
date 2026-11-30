@@ -1,6 +1,6 @@
 # Marketplace Trust & Safety — Scorecard
 
-Generated: **2026-11-29T21:10:06+00:00** · Data as of: **2026-11-28** · Window: **30 days**
+Generated: **2026-11-30T11:59:05+00:00** · Data as of: **2026-11-28** · Window: **30 days**
 
 > Synthetic marketplace data. This report is generated from the dbt marts, not hand-typed, and is safe to share: no member-level PII is included.
 
