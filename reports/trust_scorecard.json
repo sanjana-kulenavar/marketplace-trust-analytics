@@ -1,11 +1,11 @@
 {
   "project": "marketplace-trust-analytics",
-  "generated_at": "2026-12-30T09:41:19+00:00",
+  "generated_at": "2026-12-31T09:41:14+00:00",
   "as_of_date": "2026-11-28",
   "window_days": 30,
   "scorecard": {
     "as_of_date": "2026-11-28T00:00:00.000",
-    "generated_at": "2026-12-30T09:41:18.618Z",
+    "generated_at": "2026-12-31T09:41:13.463Z",
     "days_observed": 30,
     "listings_created": 1527.0,
     "reports_filed": 428.0,
